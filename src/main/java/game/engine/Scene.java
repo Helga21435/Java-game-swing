@@ -11,8 +11,24 @@ public class Scene {
     private final List<GameObject> gameObjects = new LinkedList<GameObject>();
     private final GridRenderer renderer;
     
+    // rows
+    private static int sizeByX;
+    // calls
+    private static int sizeByY;
+    
+    public static int getSizeByX() {
+        return sizeByX;
+    }
+    
+    public static int getSizeByY() {
+        return sizeByY;
+    }
+    
     public Scene(GridRenderer renderer) {
         this.renderer = renderer;
+        
+        sizeByX = renderer.getRows();
+        sizeByY = renderer.getCols();
     }
     
     public void addGameObjects() {
