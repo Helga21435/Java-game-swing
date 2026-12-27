@@ -3,6 +3,7 @@ package game.engine;
 import game.entities.InitialField;
 import game.entities.Player;
 import game.entities.Mouse;
+import game.entities.Snake;
 import java.awt.*;
 import java.util.LinkedList;
 import java.util.List;
@@ -27,12 +28,14 @@ public class Scene {
     public Scene(GridRenderer renderer) {
         this.renderer = renderer;
         
-        sizeByX = renderer.getRows();
-        sizeByY = renderer.getCols();
+        sizeByX = renderer.getCols();
+        sizeByY = renderer.getRows();
     }
     
     public void addGameObjects() {
-        var mouse = new Mouse();
+        var snake = new Snake();
+        gameObjects.add(snake);
+      /*  var mouse = new Mouse();
         var player = new Player(
             renderer.getRows() / 2,
             renderer.getCols() / 2,
@@ -44,7 +47,8 @@ public class Scene {
         
         gameObjects.add(initialField);
         gameObjects.add(mouse);
-        gameObjects.add(player);
+        gameObjects.add(player);*/
+        
     }
     
     public void awake() {

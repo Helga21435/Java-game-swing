@@ -1,4 +1,4 @@
-package game.entities.snake;
+package game.engine;
 
 public class Vector2 {
     private int x;

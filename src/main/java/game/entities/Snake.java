@@ -1,7 +1,9 @@
 package game.entities;
 
 import game.engine.GameObject;
-import game.entities.snake.Vector2;
+import game.engine.GridRenderer;
+import game.engine.Scene;
+import game.engine.Vector2;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,15 +20,29 @@ public class Snake extends GameObject {
     
     @Override
     protected void update() {
-        this.move(); 
+        this.move();
+    }
+    
+    @Override
+    protected void render(GridRenderer renderer) {
+        var coord= coordinates.get(0);
+        var x = coord.getX();
+        var y = coord.getY();
+        renderer.setCellColor(x, y, COLOR_HEAD);
     }
     
     private void move() {
         var coord = coordinates.get(0); // получили координаты
         var x = coord.getX();
-        x++;
+        if (coord.getX() >= Scene.getSizeByX() - 1) {
+            x = 0;
+        } else {
+            x++;
+        }
+        if (coord.getY() > Scene.getSizeByY() ) {
+            var y = 0;
+            coord.setY(y);
+        }
         coord.setX(x);
-        
-        
     }
 }

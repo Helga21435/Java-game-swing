@@ -65,6 +65,10 @@ public class GridRenderer extends JPanel {
         this.clickColor = color;
     }
     
+    public void setCellColor(Vector2 coord, Color color) {
+        setCellColor(coord.getX(), coord.getY(), color);
+    }
+    
     public void setCellColor(int x, int y, Color color) {
         if (!isInBounds(y, x)) {
             throw new IllegalArgumentException("Координаты вне сетки: row=" + y + ", col=" + x);
